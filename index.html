@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhimsyNick Wiz - Random Nickname Generator</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        .card-glow {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 to-indigo-800 min-h-screen text-white">
+    <div class="container mx-auto px-4 py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 glow-text">
+                WhimsyNick Wiz <i data-feather="wand"></i>
+            </h1>
+            <p class="text-xl md:text-2xl opacity-90">
+                Unleash your alter ego with magical nicknames!
+            </p>
+        </header>
+
+        <main>
+            <div class="max-w-2xl mx-auto bg-black bg-opacity-30 backdrop-blur-md rounded-2xl p-8 card-glow">
+                <div class="flex flex-col md:flex-row gap-6 items-center mb-8">
+                    <div class="w-full md:w-1/2">
+                        <label for="theme" class="block text-lg mb-2">Select Nickname Theme:</label>
+                        <select id="theme" class="w-full p-3 bg-gray-800 bg-opacity-70 border border-purple-400 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                            <option value="fantasy">Fantasy</option>
+                            <option value="scifi">Sci-Fi</option>
+                            <option value="pirate">Pirate</option>
+                            <option value="ninja">Ninja</option>
+                            <option value="royal">Royal</option>
+                            <option value="animal">Animal</option>
+                        </select>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <label for="length" class="block text-lg mb-2">Nickname Length:</label>
+                        <select id="length" class="w-full p-3 bg-gray-800 bg-opacity-70 border border-purple-400 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                            <option value="short">Short (1-2 words)</option>
+                            <option value="medium" selected>Medium (2-3 words)</option>
+                            <option value="long">Long (3-4 words)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label for="name" class="block text-lg mb-2">Your Name (optional):</label>
+                    <input type="text" id="name" placeholder="Enter your name for a personalized nickname" class="w-full p-3 bg-gray-800 bg-opacity-70 border border-purple-400 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                </div>
+
+                <div class="flex justify-center mb-8">
+                    <button id="generateBtn" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full font-bold text-lg hover:from-purple-700 hover:to-indigo-700 transition-all transform hover:scale-105 flex items-center gap-2">
+                        <i data-feather="zap"></i> Generate Magic Nickname
+                    </button>
+                </div>
+
+                <div id="result" class="text-center py-8 px-4 bg-gray-900 bg-opacity-50 rounded-xl hidden">
+                    <h3 class="text-xl mb-2">Your Magical Nickname:</h3>
+                    <div id="nickname" class="text-3xl md:text-4xl font-bold text-purple-300 mb-4"></div>
+                    <div class="flex justify-center gap-4">
+                        <button id="copyBtn" class="px-4 py-2 bg-purple-800 rounded-lg hover:bg-purple-700 transition flex items-center gap-2">
+                            <i data-feather="copy"></i> Copy
+                        </button>
+                        <button id="saveBtn" class="px-4 py-2 bg-indigo-800 rounded-lg hover:bg-indigo-700 transition flex items-center gap-2">
+                            <i data-feather="bookmark"></i> Save
+                        </button>
+                        <button id="shareBtn" class="px-4 py-2 bg-blue-800 rounded-lg hover:bg-blue-700 transition flex items-center gap-2">
+                            <i data-feather="share-2"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <h2 class="text-2xl font-bold mb-6">Recently Generated</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-gray-900 bg-opacity-40 p-4 rounded-lg">
+                        <div class="text-purple-300 font-bold">Shadowblade</div>
+                        <div class="text-sm text-gray-400">Fantasy Theme</div>
+                    </div>
+                    <div class="bg-gray-900 bg-opacity-40 p-4 rounded-lg">
+                        <div class="text-purple-300 font-bold">Captain Stardust</div>
+                        <div class="text-sm text-gray-400">Sci-Fi Theme</div>
+                    </div>
+                    <div class="bg-gray-900 bg-opacity-40 p-4 rounded-lg">
+                        <div class="text-purple-300 font-bold">Silent Tempest</div>
+                        <div class="text-sm text-gray-400">Ninja Theme</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-16 text-center text-gray-400">
+            <p>Made with <i data-feather="heart" class="inline text-red-400"></i> by Amir </p>
+            <p class="mt-2">© 2025 from Uzbekistan</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample nickname data
+        const nicknameData = {
+            fantasy: [
+                "Shadowblade", "Moonwhisper", "Starweaver", "Dragonheart", "Frostgale",
+                "Stormcaller", "Ironoak", "Silverthorn", "Nightshade", "Sunflare"
+            ],
+            scifi: [
+                "Quantum Drifter", "Nebula Scout", "Cosmic Wanderer", "Starborn", "Voidrunner",
+                "Captain Stardust", "Gamma Ray", "Hypernova", "Celestial", "Zero Gravity"
+            ],
+            pirate: [
+                "Blackbeard's Bane", "Scurvy Dog", "Jolly Roger", "Cutthroat Kate", "Salty Pete",
+                "Captain Bloodhook", "Mad Anne Bonny", "One-Eyed Jack", "Rum Runner", "Stormy Waters"
+            ],
+            ninja: [
+                "Silent Tempest", "Shadow Dancer", "Blade Whisper", "Night Crawler", "Phantom Fist",
+                "Steel Lotus", "Hidden Viper", "Obsidian Shade", "Smoke Walker", "Black Orchid"
+            ],
+            royal: [
+                "Lord/Lady of the Dawn", "Duke/Duchess of Mist", "Baron/Baroness of the Vale", 
+                "Count/Countess of Stars", "Prince/Princess of Whispers", "King/Queen of Echoes",
+                "Marquis/Marquise of Twilight", "Earl/Countess of the Forest", "Viscount/Viscountess of the Sea",
+                "Archduke/Archduchess of Dreams"
+            ],
+            animal: [
+                "Silver Fox", "Thundering Bear", "Swift Falcon", "Majestic Wolf", "Graceful Deer",
+                "Sly Serpent", "Golden Lion", "Shadow Panther", "Mystic Owl", "Dancing Crane"
+            ]
+        };
+
+        // DOM elements
+        const generateBtn = document.getElementById('generateBtn');
+        const resultDiv = document.getElementById('result');
+        const nicknameDisplay = document.getElementById('nickname');
+        const copyBtn = document.getElementById('copyBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const themeSelect = document.getElementById('theme');
+        const lengthSelect = document.getElementById('length');
+        const nameInput = document.getElementById('name');
+
+        // Generate nickname
+        generateBtn.addEventListener('click', () => {
+            const theme = themeSelect.value;
+            const length = lengthSelect.value;
+            const userName = nameInput.value.trim();
+            
+            let nickname = generateNickname(theme, length, userName);
+            
+            nicknameDisplay.textContent = nickname;
+            resultDiv.classList.remove('hidden');
+            
+            // Scroll to result
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function generateNickname(theme, length, userName) {
+            const themes = nicknameData[theme];
+            let nickname = themes[Math.floor(Math.random() * themes.length)];
+            
+            // Add more words based on length
+            if (length === 'medium') {
+                const secondPart = themes[Math.floor(Math.random() * themes.length)];
+                if (Math.random() > 0.5) {
+                    nickname += " " + secondPart;
+                }
+            } else if (length === 'long') {
+                const secondPart = themes[Math.floor(Math.random() * themes.length)];
+                const thirdPart = themes[Math.floor(Math.random() * themes.length)];
+                nickname += " " + secondPart + " " + thirdPart;
+            }
+            
+            // Personalize with name if provided
+            if (userName) {
+                if (Math.random() > 0.7) {
+                    nickname = nickname + " " + userName;
+                } else if (Math.random() > 0.5) {
+                    nickname = userName + " the " + nickname;
+                }
+            }
+            
+            return nickname;
+        }
+
+        // Copy to clipboard
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(nicknameDisplay.textContent)
+                .then(() => {
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i data-feather="check"></i> Copied!';
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                        feather.replace();
+                    }, 2000);
+                });
+        });
+
+        // Save functionality (simulated)
+        saveBtn.addEventListener('click', () => {
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<i data-feather="check"></i> Saved!';
+            setTimeout(() => {
+                saveBtn.innerHTML = originalText;
+                feather.replace();
+            }, 2000);
+        });
+
+        // Share functionality
+        shareBtn.addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Awesome Nickname',
+                    text: `Check out my new nickname: ${nicknameDisplay.textContent}`,
+                    url: window.location.href,
+                })
+                .catch(error => console.log('Error sharing:', error));
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const shareUrl = `https://twitter.com/intent/tweet?text=My awesome new nickname: ${encodeURIComponent(nicknameDisplay.textContent)}&url=${encodeURIComponent(window.location.href)}`;
+                window.open(shareUrl, '_blank');
+            }
+        });
+
+        // Initialize feather icons
+        feather.replace();
+    </script>
+</body>
+</html>
